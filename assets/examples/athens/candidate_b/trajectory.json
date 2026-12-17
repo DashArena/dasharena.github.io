@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "type": "control.set",
+      "target": "district-filter",
+      "value": "1st District of Athens",
+      "intent": "Focus analysis on the 1st District to examine localized pricing and availability patterns",
+      "expected_change": "KPIs recalculate, map and all charts update to show only 1st District listings"
+    },
+    {
+      "type": "chart.click",
+      "target": "room-type-chart",
+      "datum": {
+        "name": "Entire home/apt"
+      },
+      "intent": "Cross-filter dashboard to entire-home listings within the selected district",
+      "expected_change": "Suburb bar chart, availability chart, trend line, and map all filter to Entire home/apt only"
+    },
+    {
+      "type": "chart.click",
+      "target": "suburb-chart",
+      "datum": {
+        "name": "Exarcheia"
+      },
+      "intent": "Drill down into a specific high-density suburb to compare its metrics",
+      "expected_change": "Map, trend, availability, and KPI values narrow to Exarcheia listings"
+    },
+    {
+      "type": "dom.click",
+      "target": "reset-filters",
+      "intent": "Clear all active filters to restore the complete Athens market view",
+      "expected_change": "All charts and KPIs revert to unfiltered full dataset state"
+    },
+    {
+      "type": "control.set",
+      "target": "district-filter",
+      "value": "2nd District of Athens",
+      "intent": "Switch district view to compare market characteristics between districts",
+      "expected_change": "KPIs, map points, suburb rankings, and room-type distribution refresh for 2nd District"
+    },
+    {
+      "type": "chart.click",
+      "target": "map-chart",
+      "datum": {
+        "name": "104 38"
+      },
+      "intent": "Select a postcode area on the map to examine geographic concentration",
+      "expected_change": "Other charts filter to listings within the chosen postcode boundary"
+    },
+    {
+      "type": "chart.click",
+      "target": "trend-chart",
+      "datum": {
+        "year": "2019"
+      },
+      "intent": "Investigate growth spike in a particular year after district filtering",
+      "expected_change": "Room type, suburb, and availability charts update to reflect 2019 first-review cohort"
+    }
+  ]
+}

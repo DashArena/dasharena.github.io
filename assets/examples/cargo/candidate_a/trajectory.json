@@ -1,0 +1,54 @@
+{
+  "steps": [
+    {
+      "type": "dom.click",
+      "target": "tab-vehicles",
+      "is_switch_tab": true,
+      "intent": "Switch to the Vehicles Breakdown view to analyse fleet inventory and route history.",
+      "expected_change": "The Vehicles Breakdown tab becomes active, showing the fleet sidebar, vehicle detail panel, route history table, and two charts (Vehicle Comparison and Fleet Utilization)."
+    },
+    {
+      "type": "control.set",
+      "target": "month-filter",
+      "value": "2023-09",
+      "intent": "Narrow route history to trips that occurred in September 2023 for the currently selected vehicle.",
+      "expected_change": "The route history table updates to display only trips with dates in September 2023. If no trips exist, a 'No trips found' message appears."
+    },
+    {
+      "type": "control.click",
+      "target": "vehicle-type-filter-truck",
+      "intent": "Filter the vehicle comparison chart to show only trucks, enabling a focused comparison of truck performance.",
+      "expected_change": "The comparison chart redraws with only truck vehicles (e.g., Freightliner, Kenworth T680, Peterbilt 579, Volvo VNL) displayed. Vans are hidden, and all bars turn blue."
+    },
+    {
+      "type": "control.set",
+      "target": "comparison-metric-selector",
+      "value": "distance",
+      "intent": "Change the comparison metric to Total Distance to evaluate which truck has covered the most miles.",
+      "expected_change": "The vehicle comparison chart updates to show horizontal bars representing total distance (in miles) for each truck. Labels show the numeric distance."
+    },
+    {
+      "type": "control.click",
+      "target": "vehicle-type-filter-all",
+      "intent": "Reset the vehicle type filter to include all vehicles (trucks and vans) for a complete fleet overview.",
+      "expected_change": "The comparison chart reverts to showing all 10 vehicles, with pink bars for vans and blue bars for trucks."
+    },
+    {
+      "type": "chart.click",
+      "target": "fleet-utilization-chart",
+      "datum": {
+        "name": "Sep 2023",
+        "value": 67
+      },
+      "intent": "Click on the September 2023 bar in the Fleet Utilization chart to visually highlight that month's trip volume.",
+      "expected_change": "The bar for September 2023 becomes highlighted (e.g., brighter color or border), drawing attention to the trip count for that month. Other bars remain unchanged."
+    },
+    {
+      "type": "dom.click",
+      "target": "tab-drivers",
+      "is_switch_tab": true,
+      "intent": "Return to the Drivers Overview to inspect driver profiles and trip earnings after completing the fleet analysis.",
+      "expected_change": "The Drivers Overview tab becomes active, displaying KPI cards and the grid of driver profile cards with their recent trip details."
+    }
+  ]
+}

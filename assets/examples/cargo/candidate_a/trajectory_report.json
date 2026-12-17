@@ -1,0 +1,265 @@
+{
+  "url": "http://127.0.0.1:58538/deepseek-v4-pro/index.html",
+  "steps": [
+    {
+      "index": 1,
+      "type": "dom.click",
+      "target": "tab-vehicles",
+      "intent": "Switch to the Vehicles Breakdown view to analyse fleet inventory and route history.",
+      "expected_change": "The Vehicles Breakdown tab becomes active, showing the fleet sidebar, vehicle detail panel, route history table, and two charts (Vehicle Comparison and Fleet Utilization).",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_01_tab-vehicles.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "fleet-utilization-chart",
+        "vehicle-comparison-chart",
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck",
+        "vehicle-type-filter-van"
+      ],
+      "changed_control_ids": [
+        "comparison-metric-selector",
+        "expand-driver-D1",
+        "expand-driver-D2",
+        "expand-driver-D3",
+        "expand-driver-D4",
+        "expand-driver-D5",
+        "expand-driver-D6",
+        "month-filter",
+        "tab-drivers",
+        "tab-vehicles"
+      ],
+      "changed_text_component_ids": [
+        "driver-card-D1",
+        "driver-card-D2",
+        "driver-card-D3",
+        "driver-card-D4",
+        "driver-card-D5",
+        "driver-card-D6",
+        "kpi-avg-pay",
+        "kpi-total-deliveries",
+        "kpi-total-drivers",
+        "kpi-total-trips",
+        "route-history-table",
+        "vehicle-detail-panel",
+        "vehicle-item-V1",
+        "vehicle-item-V10",
+        "vehicle-item-V2",
+        "vehicle-item-V3",
+        "vehicle-item-V4",
+        "vehicle-item-V5",
+        "vehicle-item-V6",
+        "vehicle-item-V7",
+        "vehicle-item-V8",
+        "vehicle-item-V9"
+      ]
+    },
+    {
+      "index": 2,
+      "type": "control.set",
+      "target": "month-filter",
+      "intent": "Narrow route history to trips that occurred in September 2023 for the currently selected vehicle.",
+      "expected_change": "The route history table updates to display only trips with dates in September 2023. If no trips exist, a 'No trips found' message appears.",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "month-filter"
+      ],
+      "changed_text_component_ids": [
+        "route-history-table"
+      ]
+    },
+    {
+      "index": 3,
+      "type": "control.click",
+      "target": "vehicle-type-filter-truck",
+      "intent": "Filter the vehicle comparison chart to show only trucks, enabling a focused comparison of truck performance.",
+      "expected_change": "The comparison chart redraws with only truck vehicles (e.g., Freightliner, Kenworth T680, Peterbilt 579, Volvo VNL) displayed. Vans are hidden, and all bars turn blue.",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck"
+      ],
+      "changed_control_ids": [
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck"
+      ],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 4,
+      "type": "control.set",
+      "target": "comparison-metric-selector",
+      "intent": "Change the comparison metric to Total Distance to evaluate which truck has covered the most miles.",
+      "expected_change": "The vehicle comparison chart updates to show horizontal bars representing total distance (in miles) for each truck. Labels show the numeric distance.",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "comparison-metric-selector"
+      ],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 5,
+      "type": "control.click",
+      "target": "vehicle-type-filter-all",
+      "intent": "Reset the vehicle type filter to include all vehicles (trucks and vans) for a complete fleet overview.",
+      "expected_change": "The comparison chart reverts to showing all 10 vehicles, with pink bars for vans and blue bars for trucks.",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck"
+      ],
+      "changed_control_ids": [
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck"
+      ],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 6,
+      "type": "chart.click",
+      "target": "fleet-utilization-chart",
+      "intent": "Click on the September 2023 bar in the Fleet Utilization chart to visually highlight that month's trip volume.",
+      "expected_change": "The bar for September 2023 becomes highlighted (e.g., brighter color or border), drawing attention to the trip count for that month. Other bars remain unchanged.",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "fleet-utilization-chart"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 7,
+      "type": "dom.click",
+      "target": "tab-drivers",
+      "intent": "Return to the Drivers Overview to inspect driver profiles and trip earnings after completing the fleet analysis.",
+      "expected_change": "The Drivers Overview tab becomes active, displaying KPI cards and the grid of driver profile cards with their recent trip details.",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_07_tab-drivers.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "fleet-utilization-chart",
+        "vehicle-comparison-chart",
+        "vehicle-type-filter-all",
+        "vehicle-type-filter-truck",
+        "vehicle-type-filter-van"
+      ],
+      "changed_control_ids": [
+        "comparison-metric-selector",
+        "expand-driver-D1",
+        "expand-driver-D2",
+        "expand-driver-D3",
+        "expand-driver-D4",
+        "expand-driver-D5",
+        "expand-driver-D6",
+        "month-filter",
+        "tab-drivers",
+        "tab-vehicles"
+      ],
+      "changed_text_component_ids": [
+        "driver-card-D1",
+        "driver-card-D2",
+        "driver-card-D3",
+        "driver-card-D4",
+        "driver-card-D5",
+        "driver-card-D6",
+        "kpi-avg-pay",
+        "kpi-total-deliveries",
+        "kpi-total-drivers",
+        "kpi-total-trips",
+        "route-history-table",
+        "vehicle-detail-panel",
+        "vehicle-item-V1",
+        "vehicle-item-V10",
+        "vehicle-item-V2",
+        "vehicle-item-V3",
+        "vehicle-item-V4",
+        "vehicle-item-V5",
+        "vehicle-item-V6",
+        "vehicle-item-V7",
+        "vehicle-item-V8",
+        "vehicle-item-V9"
+      ]
+    }
+  ],
+  "executable_checks": {
+    "trajectory_valid": true,
+    "navigation_ok": true,
+    "main_response_ok": true,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "body_nonempty": true,
+    "no_page_errors": true,
+    "no_fatal_console_errors": true,
+    "critical_resources_ok": true,
+    "data_requests_ok": true,
+    "no_visible_runtime_errors": true,
+    "not_stuck_loading": true
+  },
+  "executable": true,
+  "usability_checks": {
+    "all_steps_executed": true,
+    "all_step_screenshots_captured": true,
+    "all_page_screenshots_captured": true,
+    "failed_step_indices": [],
+    "ineffective_step_indices": [
+      4
+    ],
+    "missing_step_screenshot_indices": [],
+    "missing_page_screenshot_step_indices": [],
+    "successful_steps": 7,
+    "total_steps": 7
+  },
+  "usable": true,
+  "diagnostics": {
+    "navigation_ok": true,
+    "main_response_status": 200,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "page_errors": [],
+    "console_errors": [],
+    "failed_requests": [],
+    "failed_data_requests": [],
+    "data_responses": [
+      {
+        "url": "http://127.0.0.1:58538/data/federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      },
+      {
+        "url": "http://127.0.0.1:58538/data/federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      },
+      {
+        "url": "http://127.0.0.1:58538/data/federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      }
+    ],
+    "body_text_length": 953,
+    "visible_loading_messages": [],
+    "visible_error_messages": [],
+    "url_normalizations": [],
+    "fatal_console_errors": [],
+    "failed_critical_requests": [],
+    "data_request_count": 3,
+    "data_failures": []
+  }
+}

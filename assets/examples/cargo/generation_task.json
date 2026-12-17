@@ -1,0 +1,297 @@
+{
+  "title": "Cargo Fleet & Driver Management Dashboard",
+  "user_context": "A logistics fleet manager at a cargo delivery company who needs to monitor driver performance, vehicle utilization, and trip details to optimize operations, manage driver assignments, and maintain fleet health",
+  "task": "Create a multi-view logistics management dashboard with two main sections: (1) a Drivers Overview showing individual driver profile cards with their employment details (hire date, years of experience, work position) and their most recent trips including goods information and trip pay, and (2) a Vehicles Breakdown view that allows users to browse the fleet inventory, view detailed vehicle specifications (load capacity, max speed, type, maintenance and purchase dates), see route history for each vehicle, and compare vehicles against each other on metrics like total deliveries. The dashboard should join driver, trip, and vehicle data to provide a comprehensive operational picture",
+  "analytical_goals": [
+    "View each driver's profile including employment type (fulltime vs contract), experience level, hire date, and their recent trip history with goods type, vehicle used, and earnings per trip",
+    "Browse the vehicle fleet and inspect individual vehicle specifications including load capacity, maximum speed, vehicle type, license plate, insurance, and maintenance status",
+    "Review route history for each vehicle showing trip details such as date, goods type, origin city/state, and destination city/state",
+    "Compare vehicles against each other by metrics such as total number of deliveries, with ability to filter by vehicle type (truck vs van)",
+    "Identify which drivers handle which types of goods and their associated trip pay ranges",
+    "Assess fleet utilization by seeing how trips are distributed across vehicles over time (by month)"
+  ],
+  "interaction_expectation": "Users should be able to click on a vehicle from a fleet list to update the detail panel showing that vehicle's specifications and route history. A month selector should filter trip data for the selected vehicle. A vehicle comparison section should allow toggling between all vehicles, trucks only, or vans only, and selecting different comparison metrics (e.g., total deliveries). Driver cards should support an expand action to reveal more detailed trip information for each driver.",
+  "data_access": {
+    "instruction": "Fetch the CSV data from the listed localhost endpoints at runtime. Do not embed the full dataset in the HTML. Field example values are valid examples to help build filters and interactions; they are not exhaustive and must not be hard-coded as metric results. Compute all displayed metrics from the loaded CSV data.",
+    "tables": [
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+        "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+        "rows": 6,
+        "bytes": 900,
+        "fields": [
+          {
+            "name": "Driver ID",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Driver Name",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Driver Age",
+            "dtype": "int64",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Driver Sex",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Years of Experience",
+            "dtype": "int64",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Work Position",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "License Number",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Phone Number",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Email",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Date of Hire",
+            "dtype": "str",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Total Pay Earned",
+            "dtype": "float64",
+            "non_null": 6,
+            "examples": []
+          },
+          {
+            "name": "Average Rating",
+            "dtype": "float64",
+            "non_null": 6,
+            "examples": []
+          }
+        ]
+      },
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+        "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+        "rows": 800,
+        "bytes": 172401,
+        "fields": [
+          {
+            "name": "Trip ID",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Vehicle ID",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Driver ID",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Distance Covered",
+            "dtype": "int64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Goods Delivered",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Goods Condition",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Delivery From (City)",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Delivery From (State)",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Delivery To (City)",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Delivery To (State)",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Number of Miles Taken",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Date",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Time to Deliver",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Load Size",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Driver Pay for Trip",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Driver Rating",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Fuel Used",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Toll Costs",
+            "dtype": "float64",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Weather Conditions",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          },
+          {
+            "name": "Goods Type",
+            "dtype": "str",
+            "non_null": 800,
+            "examples": []
+          }
+        ]
+      },
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+        "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+        "rows": 10,
+        "bytes": 957,
+        "fields": [
+          {
+            "name": "Vehicle ID",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Vehicle Name",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Vehicle Type",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Max Load Capacity (tons)",
+            "dtype": "float64",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Max Speed (mph)",
+            "dtype": "int64",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "License Plate",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Insurance Number",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Purchase Date",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          },
+          {
+            "name": "Maintenance Date",
+            "dtype": "str",
+            "non_null": 10,
+            "examples": []
+          }
+        ]
+      }
+    ]
+  },
+  "implementation_constraints": [
+    "Return one complete HTML document.",
+    "Use ECharts as the charting library.",
+    "The dashboard must fit a 1440x900 landscape viewport without vertical scrolling.",
+    "Multiple tabs or pages are allowed if they improve organization.",
+    "Expose stable data-test-id attributes on every chart, tab, filter, button, and other interactive control.",
+    "Prefer useful analytical coverage over pixel-level reproduction of any reference dashboard."
+  ]
+}

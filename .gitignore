@@ -1,0 +1,15 @@
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+*.sqlite*
+assets/papers/
+assets/hero.svg
+assets/live/tasks.json
+assets/examples/pac/
+assets/examples/**/*.tex
+assets/examples/**/task_seed.json
+assets/examples/**/step_*.png
+assets/examples/**/page_*.png
+assets/figures/benchmark_statistics.pdf
+backend/wrangler.toml

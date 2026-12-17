@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare interactive dashboards built by language models. Explore 234 tasks, the DashArena leaderboard and DashJudge-8B. AAAI 2027.">
+<title>DashArena — Interactive Dashboard Generation · AAAI 2027</title>
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="study.css">
+<script defer src="frame.js"></script><script defer src="app.js"></script><script defer src="vote-client.js"></script><script defer src="study.js"></script><script defer src="replay.js"></script><script defer src="cases.js"></script>
+</head><body id="top">
+<header><div class="wrap nav"><a href="#top" class="brand"><img src="assets/logo.svg" alt="">DashArena</a>
+<nav><a href="#arena" data-cn="互动体验">Live Arena</a><a href="#results" data-cn="排行榜">Leaderboard</a><a href="#research" data-cn="研究方法">Research</a><a href="#citation" data-cn="引用">Citation</a></nav>
+<button id="lang" aria-label="Switch language"><i data-i="globe"></i><span data-cn="EN">中文</span></button>
+<a href="https://github.com/xtitx0327/DashArena" class="git" aria-label="GitHub"><i data-i="github"></i></a>
+<button id="menu" aria-label="Menu"><i data-i="menu"></i></button></div></header>
+<main>
+<section class="hero"><div class="wrap intro"><div class="heroText">
+<h1>Dash<span>Arena</span></h1>
+<p class="subtitle" data-cn="交互式分析仪表盘生成的大语言模型评测基准">Benchmarking LLMs on Interactive Analytic Dashboard Generation</p>
+<div class="byline"><div><strong>AAAI 2027</strong><span data-cn="浙江大学">Zhejiang University</span></div>
+<p><a href="https://scholar.google.com/citations?user=TaB4skoAAAAJ">Xiaotong Wang</a><a href="https://dengdazhen.github.io/">Dazhen Deng</a></p></div>
+<div class="links">
+<a class="btn primary" href="https://arxiv.org/abs/2608.10567" target="_blank" rel="noopener"><i data-i="paper"></i><span data-cn="论文">Paper</span><i data-i="arrow"></i></a>
+<a class="btn" href="https://github.com/xtitx0327/DashArena"><i data-i="github"></i><span data-cn="代码">Code</span></a>
+<a class="btn" href="https://huggingface.co/datasets/xiaotongwang/DashArena"><i data-i="data"></i><span data-cn="数据集">Dataset</span></a>
+<a class="btn" href="https://huggingface.co/xiaotongwang/DashJudge-8B"><i data-i="cube"></i><span data-cn="模型">Model</span></a></div></div>
+<img class="engraving" src="assets/arena-engraving.png" alt="A classical amphitheatre built from charts, with a cursor tracing a path through the arena"></div></section>
+<section id="arena"><div class="wrap">
+<div class="kicker"><b></b><span data-cn="互动体验">Live arena</span></div>
+<div class="line"><h2 data-cn="你会选择哪一张仪表盘？">Which dashboard would you choose?</h2>
+<div class="tools"><button class="btn" id="filter" aria-expanded="false"><i data-i="filters"></i><span data-cn="筛选">Filters</span></button><button class="btn primary" id="shuffle"><i data-i="shuffle"></i><span data-cn="随机抽取">Shuffle pair</span></button></div></div>
+<p class="hint" data-cn="试试两边的图表和筛选器，投票后揭晓模型身份，看看 DashJudge 和你的选择是否一致。">Explore both dashboards, then vote to reveal the models and compare your pick with DashJudge.</p>
+<div id="filters" hidden><label><span data-cn="任务">Task</span><select id="task"></select></label><label><span data-cn="配色">Appearance</span><select id="theme"><option value="" data-cn="全部配色">Any theme</option><option value="mixed" data-cn="深浅对比">Light vs dark</option><option value="light" data-cn="双方浅色">Both light</option><option value="dark" data-cn="双方深色">Both dark</option></select></label><button id="reset" data-cn="清空筛选">Reset</button><span id="matches"></span></div>
+<div class="brief"><i data-i="target"></i><strong id="topic"></strong><span id="goal"></span><button id="share" title="Copy link" aria-label="Copy pair link"><i data-i="link"></i></button></div>
+<div id="duel"></div>
+<div id="choices"><button class="btn" data-v="a" data-cn="选 A">Prefer A</button><button class="btn" data-v="tie" data-cn="平局">Tie</button><button class="btn" data-v="b" data-cn="选 B">Prefer B</button><button class="btn" id="reveal" data-cn="直接揭晓，不投票">Reveal without voting</button></div>
+<div id="sharing"><label id="opt" hidden><input type="checkbox" id="consent" autocomplete="off" checked><span id="optText"></span></label><span hidden id="previewNote" data-cn="本地预览 · 仅本机计票">Preview · local tally only</span><span id="receipt" role="status"></span><button id="privacy" data-cn="投票隐私">Vote privacy</button></div>
+<div id="decision" hidden aria-live="polite"></div>
+<div class="under"><span id="progress"></span></div>
+</div></section>
+<section id="results"><div class="wrap">
+<div class="kicker" data-cn="主要结果">Benchmark results</div><div class="line"><h2 data-cn="排行榜">Leaderboard</h2>
+<div class="switch"><button id="rank" class="on" data-cn="排名">Ranking</button><button id="matrix" data-cn="两两胜率">Head to head</button></div></div>
+<p class="hint" data-cn="在评判模型未见过的 120 个任务上，七个语言模型与人类原作共得到 3,325 次有明确胜负的判断。">Seven language models and human dashboards across 120 held-out tasks, with 3,325 decisive comparisons.</p>
+<div id="board"></div>
+<p class="small" id="caption"></p></div></section>
+<section id="research"><div class="wrap">
+<div class="kicker" data-cn="研究方法">Research</div>
+<h2 data-cn="点击之后，图表发生了什么？">What changes after a click?</h2>
+<div class="columns"><p data-cn="我们从 234 个真实的 Tableau 仪表盘提炼出开放式任务。模型根据数据与分析目标生成网页，并提出一系列操作。浏览器回放这些步骤，记录图表和控件的实际变化。">We turned 234 human-authored Tableau dashboards into open-ended tasks. Each model builds a dashboard and proposes a sequence of actions. A browser replays those actions and records how the charts and controls respond.</p>
+<p data-cn="DashJudge-8B 结合任务、截图和回放记录比较两份作品。在 99 对形成多数意见的样本上，加入交互证据后，它与人类的一致率从 71.7% 提升至 79.8%。">DashJudge-8B compares the two designs using the brief, screenshots and replay reports. Across 99 pairs with a human majority, adding interaction evidence raised agreement with people from 71.7% to 79.8%.</p></div>
+<div id="study"><div id="cases"></div><div id="steps"></div><div id="evidence"></div></div>
+</div></section>
+<section id="citation"><div class="wrap"><div class="line"><h2 data-cn="引用 DashArena">Cite DashArena</h2><button id="copy" class="btn"><i data-i="copy"></i>Copy BibTeX</button></div><pre>@misc{wang2026dasharenabenchmarkingllmsinteractive,
+  title = {DashArena: Benchmarking LLMs on Interactive Analytic Dashboard Generation},
+  author = {Xiaotong Wang and Dazhen Deng},
+  year = {2026},
+  eprint = {2608.10567},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2608.10567}
+}</pre></div></section></main>
+<footer class="wrap"><a class="brand" href="#top"><img src="assets/logo.svg" alt="">DashArena</a><span>AAAI 2027 · Zhejiang University</span><a href="#top" data-cn="回到顶部 ↑">Back to top ↑</a></footer>
+<dialog id="picker" aria-label="Options"></dialog>
+<dialog id="prefs"><form method="dialog"><button class="close" aria-label="Close">×</button><h3 data-cn="投票隐私">Vote privacy</h3><p id="policy"></p><button class="btn primary" data-cn="完成">Done</button></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,0 +1,446 @@
+{
+  "title": "Athens Airbnb Analytic Dashboard",
+  "user_context": "A short-term rental market analyst or property investor evaluating the Athens Airbnb market to understand pricing patterns, listing distribution, availability, and guest satisfaction across different neighbourhoods and districts",
+  "task": "Create an interactive analytic dashboard for Athens Airbnb listings that provides a comprehensive market overview with key performance indicators (total listings, review rate, average price, average bedrooms, average beds, average review score), geographic distribution of listings on a map by post code area, top suburbs by listing count, average price comparison across suburbs broken down by district, room type composition, availability rates by room type, growth trends based on first review dates over time, and instant bookability breakdown. The dashboard should allow filtering by district to drill down into specific areas of Athens",
+  "analytical_goals": [
+    "What are the overall market metrics for Athens Airbnb listings (count, average price, review scores, typical property size)?",
+    "Which suburbs have the highest concentration of listings and how does pricing vary across suburbs and districts?",
+    "How are listings geographically distributed across postal code areas in Athens?",
+    "What is the breakdown of room types (entire home, private room, hotel room, shared room) and how does availability differ by room type?",
+    "How has the Athens Airbnb market grown over time based on when listings first received reviews?",
+    "What proportion of listings are instant bookable versus not?",
+    "How do market characteristics differ across Athens districts (1st through 6th district)?"
+  ],
+  "interaction_expectation": "Users should be able to filter the entire dashboard by district to focus analysis on specific areas of Athens. Selecting a suburb, neighbourhood, or map region should cross-filter other visualizations to reveal how pricing, room type mix, and review scores relate to specific locations. Clicking on room type segments should filter to show only listings of that type across all other views.",
+  "data_access": {
+    "instruction": "Fetch the CSV data from the listed localhost endpoints at runtime. Do not embed the full dataset in the HTML. Field example values are valid examples to help build filters and interactions; they are not exhaustive and must not be hard-coded as metric results. Compute all displayed metrics from the loaded CSV data.",
+    "tables": [
+      {
+        "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+        "endpoint": "/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+        "rows": 11056,
+        "bytes": 3117722,
+        "fields": [
+          {
+            "name": "id",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "last_scraped",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "host_id",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "host_since",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "host_location",
+            "dtype": "str",
+            "non_null": 8239,
+            "examples": []
+          },
+          {
+            "name": "host_response_rate",
+            "dtype": "str",
+            "non_null": 9407,
+            "examples": []
+          },
+          {
+            "name": "host_acceptance_rate",
+            "dtype": "str",
+            "non_null": 9981,
+            "examples": []
+          },
+          {
+            "name": "host_is_superhost",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "host_neighbourhood",
+            "dtype": "str",
+            "non_null": 6770,
+            "examples": []
+          },
+          {
+            "name": "host_listings_count",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "host_total_listings_count",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "neighbourhood_cleansed",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "latitude",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "longitude",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "property_type",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "room_type",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "accommodates",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "bathrooms",
+            "dtype": "float64",
+            "non_null": 11050,
+            "examples": []
+          },
+          {
+            "name": "bathrooms_text",
+            "dtype": "str",
+            "non_null": 11050,
+            "examples": []
+          },
+          {
+            "name": "bedrooms",
+            "dtype": "float64",
+            "non_null": 10200,
+            "examples": []
+          },
+          {
+            "name": "beds",
+            "dtype": "float64",
+            "non_null": 10947,
+            "examples": []
+          },
+          {
+            "name": "minimum_nights",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "has_availability",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "availability_30",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "availability_60",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "availability_90",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "availability_365",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "calendar_last_scraped",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "number_of_reviews",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "number_of_reviews_ltm",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "number_of_reviews_l30d",
+            "dtype": "int64",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "first_review",
+            "dtype": "str",
+            "non_null": 9285,
+            "examples": []
+          },
+          {
+            "name": "last_review",
+            "dtype": "str",
+            "non_null": 9285,
+            "examples": []
+          },
+          {
+            "name": "review_scores_rating",
+            "dtype": "float64",
+            "non_null": 9285,
+            "examples": []
+          },
+          {
+            "name": "review_scores_accuracy",
+            "dtype": "float64",
+            "non_null": 9266,
+            "examples": []
+          },
+          {
+            "name": "review_scores_cleanliness",
+            "dtype": "float64",
+            "non_null": 9266,
+            "examples": []
+          },
+          {
+            "name": "review_scores_checkin",
+            "dtype": "float64",
+            "non_null": 9266,
+            "examples": []
+          },
+          {
+            "name": "review_scores_communication",
+            "dtype": "float64",
+            "non_null": 9265,
+            "examples": []
+          },
+          {
+            "name": "review_scores_location",
+            "dtype": "float64",
+            "non_null": 9266,
+            "examples": []
+          },
+          {
+            "name": "review_scores_value",
+            "dtype": "float64",
+            "non_null": 9265,
+            "examples": []
+          },
+          {
+            "name": "license",
+            "dtype": "str",
+            "non_null": 10237,
+            "examples": []
+          },
+          {
+            "name": "instant_bookable",
+            "dtype": "str",
+            "non_null": 11056,
+            "examples": []
+          },
+          {
+            "name": "reviews_per_month",
+            "dtype": "float64",
+            "non_null": 9285,
+            "examples": []
+          }
+        ]
+      },
+      {
+        "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+        "endpoint": "/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+        "rows": 11014,
+        "bytes": 2710134,
+        "fields": [
+          {
+            "name": "order_num",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "id",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "name",
+            "dtype": "str",
+            "non_null": 11012,
+            "examples": []
+          },
+          {
+            "name": "host_id",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "host_name",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "neighbourhood",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "latitude",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "longitude",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "postcode",
+            "dtype": "str",
+            "non_null": 10939,
+            "examples": []
+          },
+          {
+            "name": "postcode_num",
+            "dtype": "float64",
+            "non_null": 10948,
+            "examples": []
+          },
+          {
+            "name": "district",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "suburb",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "City",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "Country",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "room_type",
+            "dtype": "str",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "price",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "min_nights",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "num_of_reviews",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "last_review",
+            "dtype": "str",
+            "non_null": 9246,
+            "examples": []
+          },
+          {
+            "name": "reviews_per_month",
+            "dtype": "float64",
+            "non_null": 9246,
+            "examples": []
+          },
+          {
+            "name": "calculated_host_listings_count",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "availability_365",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "number_of_reviews_ltm",
+            "dtype": "int64",
+            "non_null": 11014,
+            "examples": []
+          },
+          {
+            "name": "license",
+            "dtype": "str",
+            "non_null": 10197,
+            "examples": []
+          }
+        ]
+      }
+    ]
+  },
+  "implementation_constraints": [
+    "Return one complete HTML document.",
+    "Use ECharts as the charting library.",
+    "The dashboard must fit a 1440x900 landscape viewport without vertical scrolling.",
+    "Multiple tabs or pages are allowed if they improve organization.",
+    "Expose stable data-test-id attributes on every chart, tab, filter, button, and other interactive control.",
+    "Prefer useful analytical coverage over pixel-level reproduction of any reference dashboard."
+  ]
+}

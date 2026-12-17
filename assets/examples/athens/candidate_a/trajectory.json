@@ -1,0 +1,72 @@
+{
+  "steps": [
+    {
+      "type": "dom.click",
+      "target": "tab-geography",
+      "is_switch_tab": true,
+      "intent": "Navigate to the Geography & Suburbs tab to explore spatial distribution of listings across Athens",
+      "expected_change": "The dashboard switches to show the Geography page with postal code distribution, price by suburb, listings by district pie chart, and suburb-district price comparison charts"
+    },
+    {
+      "type": "control.set",
+      "target": "filter-district",
+      "value": "1st District of Athens",
+      "intent": "Filter to the 1st District to analyze the central Athens market concentration and pricing",
+      "expected_change": "All charts update to show only listings in the 1st District of Athens. The postcode chart, price by suburb, district count, and suburb-district price charts all reflect the filtered subset with reduced listing counts"
+    },
+    {
+      "type": "dom.click",
+      "target": "tab-overview",
+      "is_switch_tab": true,
+      "intent": "Return to the Overview tab to examine KPIs and room type composition for the 1st District",
+      "expected_change": "The Overview page displays with KPIs recalculated for the 1st District only - total listings, average price, review scores, bedrooms, beds metrics all reflect filtered data. Room type pie, top suburbs bar, and instant bookable charts show 1st District data"
+    },
+    {
+      "type": "control.set",
+      "target": "filter-room-type",
+      "value": "Entire home/apt",
+      "intent": "Further filter to only entire home/apartment listings to understand the dominant rental segment in the 1st District",
+      "expected_change": "KPIs update to show higher average price for entire homes. The room type pie shows only one segment. Top suburbs chart shows fewer listings per suburb. Average price and review scores adjust for entire home listings only"
+    },
+    {
+      "type": "dom.click",
+      "target": "tab-trends",
+      "is_switch_tab": true,
+      "intent": "Switch to Trends & Availability tab to see how entire home listings in the 1st District have grown over time",
+      "expected_change": "The trends page shows the growth timeline filtered to entire homes in 1st District, availability by room type shows only one category, availability distribution and minimum nights charts reflect the filtered subset, superhost pie updates"
+    },
+    {
+      "type": "dom.click",
+      "target": "btn-reset",
+      "intent": "Reset all filters to return to the full Athens market view for comprehensive analysis",
+      "expected_change": "Both district and room type filters reset to 'All'. All charts on the Trends page update to show the complete dataset with all 11,000+ listings. Growth chart shows full timeline, availability charts show all room types"
+    },
+    {
+      "type": "control.set",
+      "target": "filter-room-type",
+      "value": "Private room",
+      "intent": "Filter to private rooms across all districts to compare this budget segment's market characteristics",
+      "expected_change": "Charts update to show only private room listings. Growth trend likely shows different pattern than entire homes. Availability metrics change as private rooms may have different booking patterns. Superhost distribution may shift"
+    },
+    {
+      "type": "dom.click",
+      "target": "tab-overview",
+      "is_switch_tab": true,
+      "intent": "Return to Overview to compare private room KPIs against the previously seen full-market metrics",
+      "expected_change": "KPIs show lower average price for private rooms, possibly different bedroom/bed counts. Top suburbs chart may show different neighborhood preferences. Instant bookable ratio may differ. Review scores radar may show different pattern"
+    },
+    {
+      "type": "control.set",
+      "target": "filter-district",
+      "value": "3rd District of Athens",
+      "intent": "Drill into the 3rd District private rooms to identify budget-friendly areas for potential investment",
+      "expected_change": "All overview charts filter to show only private rooms in the 3rd District. Total listings KPI drops significantly. Top suburbs shows the neighborhoods within this district that have private room supply. Price and scores update accordingly"
+    },
+    {
+      "type": "dom.click",
+      "target": "btn-reset",
+      "intent": "Clear all filters to restore the complete market view for final comparison",
+      "expected_change": "District and room type filters both reset to 'All'. All KPIs return to full-market values showing 11,000+ total listings with the overall average price, review scores, and property size metrics for the entire Athens Airbnb market"
+    }
+  ]
+}

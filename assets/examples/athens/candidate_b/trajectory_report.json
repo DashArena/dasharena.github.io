@@ -1,0 +1,201 @@
+{
+  "url": "http://127.0.0.1:62728/grok-4.3/index.html",
+  "steps": [
+    {
+      "index": 1,
+      "type": "control.set",
+      "target": "district-filter",
+      "intent": "Focus analysis on the 1st District to examine localized pricing and availability patterns",
+      "expected_change": "KPIs recalculate, map and all charts update to show only 1st District listings",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "availability-chart",
+        "instant-chart",
+        "room-type-chart",
+        "suburb-chart",
+        "trend-chart"
+      ],
+      "changed_control_ids": [
+        "district-filter"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-score",
+        "kpi-listings",
+        "kpi-review-rate"
+      ]
+    },
+    {
+      "index": 2,
+      "type": "chart.click",
+      "target": "room-type-chart",
+      "intent": "Cross-filter dashboard to entire-home listings within the selected district",
+      "expected_change": "Suburb bar chart, availability chart, trend line, and map all filter to Entire home/apt only",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "room-type-chart"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 3,
+      "type": "chart.click",
+      "target": "suburb-chart",
+      "intent": "Drill down into a specific high-density suburb to compare its metrics",
+      "expected_change": "Map, trend, availability, and KPI values narrow to Exarcheia listings",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "room-type-chart",
+        "suburb-chart"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 4,
+      "type": "dom.click",
+      "target": "reset-filters",
+      "intent": "Clear all active filters to restore the complete Athens market view",
+      "expected_change": "All charts and KPIs revert to unfiltered full dataset state",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "suburb-chart"
+      ],
+      "changed_control_ids": [
+        "district-filter"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-score",
+        "kpi-listings",
+        "kpi-review-rate"
+      ]
+    },
+    {
+      "index": 5,
+      "type": "control.set",
+      "target": "district-filter",
+      "intent": "Switch district view to compare market characteristics between districts",
+      "expected_change": "KPIs, map points, suburb rankings, and room-type distribution refresh for 2nd District",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "district-filter"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-price",
+        "kpi-avg-score",
+        "kpi-listings",
+        "kpi-review-rate"
+      ]
+    },
+    {
+      "index": 6,
+      "type": "chart.click",
+      "target": "map-chart",
+      "intent": "Select a postcode area on the map to examine geographic concentration",
+      "expected_change": "Other charts filter to listings within the chosen postcode boundary",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [],
+      "changed_text_component_ids": []
+    },
+    {
+      "index": 7,
+      "type": "chart.click",
+      "target": "trend-chart",
+      "intent": "Investigate growth spike in a particular year after district filtering",
+      "expected_change": "Room type, suburb, and availability charts update to reflect 2019 first-review cohort",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [
+        "trend-chart"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": []
+    }
+  ],
+  "executable_checks": {
+    "trajectory_valid": true,
+    "navigation_ok": true,
+    "main_response_ok": true,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "body_nonempty": true,
+    "no_page_errors": true,
+    "no_fatal_console_errors": false,
+    "critical_resources_ok": true,
+    "data_requests_ok": true,
+    "no_visible_runtime_errors": true,
+    "not_stuck_loading": true
+  },
+  "executable": false,
+  "usability_checks": {
+    "all_steps_executed": true,
+    "all_step_screenshots_captured": true,
+    "all_page_screenshots_captured": true,
+    "failed_step_indices": [],
+    "ineffective_step_indices": [
+      6
+    ],
+    "missing_step_screenshot_indices": [],
+    "missing_page_screenshot_step_indices": [],
+    "successful_steps": 7,
+    "total_steps": 7
+  },
+  "usable": false,
+  "diagnostics": {
+    "navigation_ok": true,
+    "main_response_status": 200,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "page_errors": [],
+    "console_errors": [
+      "Data fetch failed TypeError: Cannot read properties of undefined (reading 'regions')\n    at t.getFilledRegions (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:463877)\n    at e.optionUpdated (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:464341)\n    at e.<anonymous> (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:113827)\n    at Array.forEach (<anonymous>)\n    at E (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:35:5056)\n    at e.<anonymous> (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:113440)\n    at t.topologicalTravel (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:106659)\n    at e._mergeOption (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:112934)\n    at od (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:118082)\n    at e._resetOption (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:112203)"
+    ],
+    "failed_requests": [],
+    "failed_data_requests": [],
+    "data_responses": [
+      {
+        "url": "http://127.0.0.1:62728/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      },
+      {
+        "url": "http://127.0.0.1:62728/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      }
+    ],
+    "body_text_length": 521,
+    "visible_loading_messages": [],
+    "visible_error_messages": [],
+    "url_normalizations": [],
+    "fatal_console_errors": [
+      "Data fetch failed TypeError: Cannot read properties of undefined (reading 'regions')\n    at t.getFilledRegions (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:463877)\n    at e.optionUpdated (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:464341)\n    at e.<anonymous> (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:113827)\n    at Array.forEach (<anonymous>)\n    at E (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:35:5056)\n    at e.<anonymous> (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:113440)\n    at t.topologicalTravel (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:106659)\n    at e._mergeOption (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:112934)\n    at od (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:118082)\n    at e._resetOption (https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js:45:112203)"
+    ],
+    "failed_critical_requests": [],
+    "data_request_count": 2,
+    "data_failures": []
+  }
+}

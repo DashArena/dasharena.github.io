@@ -1,0 +1,299 @@
+{
+  "tables": [
+    {
+      "file": "federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+      "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+      "rows": 6,
+      "bytes": 900,
+      "fields": [
+        {
+          "name": "Driver ID",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Driver Name",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Driver Age",
+          "dtype": "int64",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Driver Sex",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Years of Experience",
+          "dtype": "int64",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Work Position",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "License Number",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Phone Number",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Email",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Date of Hire",
+          "dtype": "str",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Total Pay Earned",
+          "dtype": "float64",
+          "non_null": 6,
+          "examples": []
+        },
+        {
+          "name": "Average Rating",
+          "dtype": "float64",
+          "non_null": 6,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "file": "federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+      "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+      "rows": 800,
+      "bytes": 172401,
+      "fields": [
+        {
+          "name": "Trip ID",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Vehicle ID",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Driver ID",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Distance Covered",
+          "dtype": "int64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Goods Delivered",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Goods Condition",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Delivery From (City)",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Delivery From (State)",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Delivery To (City)",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Delivery To (State)",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Number of Miles Taken",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Date",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Time to Deliver",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Load Size",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Driver Pay for Trip",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Driver Rating",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Fuel Used",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Toll Costs",
+          "dtype": "float64",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Weather Conditions",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        },
+        {
+          "name": "Goods Type",
+          "dtype": "str",
+          "non_null": 800,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "file": "federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+      "endpoint": "/data/federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+      "rows": 10,
+      "bytes": 957,
+      "fields": [
+        {
+          "name": "Vehicle ID",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Vehicle Name",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Vehicle Type",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Max Load Capacity (tons)",
+          "dtype": "float64",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Max Speed (mph)",
+          "dtype": "int64",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "License Plate",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Insurance Number",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Purchase Date",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        },
+        {
+          "name": "Maintenance Date",
+          "dtype": "str",
+          "non_null": 10,
+          "examples": []
+        }
+      ]
+    }
+  ],
+  "sampling": {
+    "max_total_bytes": 10485760,
+    "original_total_bytes": 174258,
+    "prepared_total_bytes": 174258,
+    "tables": [
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Drivers_5567275D95244497B00CF6192A3E4E32.csv",
+        "original_bytes": 900,
+        "prepared_bytes": 900,
+        "sampled": false
+      },
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Trips_9EA91097D7514CEB9984549BDACE49FC.csv",
+        "original_bytes": 172401,
+        "prepared_bytes": 172401,
+        "sampled": false
+      },
+      {
+        "file": "federated_11m9wp512indiw16625t10__Extract__Vehicles_62F015C07BB24810B8FC16B539446A77.csv",
+        "original_bytes": 957,
+        "prepared_bytes": 957,
+        "sampled": false
+      }
+    ]
+  }
+}

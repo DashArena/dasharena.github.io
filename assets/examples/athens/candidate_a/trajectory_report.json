@@ -1,0 +1,326 @@
+{
+  "url": "http://127.0.0.1:54208/claude-opus-4-6/index.html",
+  "steps": [
+    {
+      "index": 1,
+      "type": "dom.click",
+      "target": "tab-geography",
+      "intent": "Navigate to the Geography & Suburbs tab to explore spatial distribution of listings across Athens",
+      "expected_change": "The dashboard switches to show the Geography page with postal code distribution, price by suburb, listings by district pie chart, and suburb-district price comparison charts",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_01_tab-geography.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "chart-district-count",
+        "chart-instant-bookable",
+        "chart-postcode",
+        "chart-price-district",
+        "chart-price-suburb",
+        "chart-room-type",
+        "chart-scores",
+        "chart-suburb-district-price",
+        "chart-top-suburbs"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings",
+        "tab-geography",
+        "tab-overview"
+      ]
+    },
+    {
+      "index": 2,
+      "type": "control.set",
+      "target": "filter-district",
+      "intent": "Filter to the 1st District to analyze the central Athens market concentration and pricing",
+      "expected_change": "All charts update to show only listings in the 1st District of Athens. The postcode chart, price by suburb, district count, and suburb-district price charts all reflect the filtered subset with reduced listing counts",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-district"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    },
+    {
+      "index": 3,
+      "type": "dom.click",
+      "target": "tab-overview",
+      "intent": "Return to the Overview tab to examine KPIs and room type composition for the 1st District",
+      "expected_change": "The Overview page displays with KPIs recalculated for the 1st District only - total listings, average price, review scores, bedrooms, beds metrics all reflect filtered data. Room type pie, top suburbs bar, and instant bookable charts show 1st District data",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_03_tab-overview.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "chart-district-count",
+        "chart-instant-bookable",
+        "chart-postcode",
+        "chart-price-district",
+        "chart-price-suburb",
+        "chart-room-type",
+        "chart-scores",
+        "chart-suburb-district-price",
+        "chart-top-suburbs"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings",
+        "tab-geography",
+        "tab-overview"
+      ]
+    },
+    {
+      "index": 4,
+      "type": "control.set",
+      "target": "filter-room-type",
+      "intent": "Further filter to only entire home/apartment listings to understand the dominant rental segment in the 1st District",
+      "expected_change": "KPIs update to show higher average price for entire homes. The room type pie shows only one segment. Top suburbs chart shows fewer listings per suburb. Average price and review scores adjust for entire home listings only",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-room-type"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    },
+    {
+      "index": 5,
+      "type": "dom.click",
+      "target": "tab-trends",
+      "intent": "Switch to Trends & Availability tab to see how entire home listings in the 1st District have grown over time",
+      "expected_change": "The trends page shows the growth timeline filtered to entire homes in 1st District, availability by room type shows only one category, availability distribution and minimum nights charts reflect the filtered subset, superhost pie updates",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_05_tab-trends.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "chart-availability-distribution",
+        "chart-availability-roomtype",
+        "chart-growth-trends",
+        "chart-instant-bookable",
+        "chart-min-nights",
+        "chart-price-district",
+        "chart-room-type",
+        "chart-scores",
+        "chart-superhost",
+        "chart-top-suburbs"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings",
+        "tab-overview",
+        "tab-trends"
+      ]
+    },
+    {
+      "index": 6,
+      "type": "dom.click",
+      "target": "btn-reset",
+      "intent": "Reset all filters to return to the full Athens market view for comprehensive analysis",
+      "expected_change": "Both district and room type filters reset to 'All'. All charts on the Trends page update to show the complete dataset with all 11,000+ listings. Growth chart shows full timeline, availability charts show all room types",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-district",
+        "filter-room-type"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    },
+    {
+      "index": 7,
+      "type": "control.set",
+      "target": "filter-room-type",
+      "intent": "Filter to private rooms across all districts to compare this budget segment's market characteristics",
+      "expected_change": "Charts update to show only private room listings. Growth trend likely shows different pattern than entire homes. Availability metrics change as private rooms may have different booking patterns. Superhost distribution may shift",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-room-type"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    },
+    {
+      "index": 8,
+      "type": "dom.click",
+      "target": "tab-overview",
+      "intent": "Return to Overview to compare private room KPIs against the previously seen full-market metrics",
+      "expected_change": "KPIs show lower average price for private rooms, possibly different bedroom/bed counts. Top suburbs chart may show different neighborhood preferences. Instant bookable ratio may differ. Review scores radar may show different pattern",
+      "is_switch_tab": true,
+      "step_screenshot_ok": true,
+      "page_screenshot": "page_08_tab-overview.png",
+      "status": "ok",
+      "changed_chart_ids": [
+        "chart-availability-distribution",
+        "chart-availability-roomtype",
+        "chart-growth-trends",
+        "chart-instant-bookable",
+        "chart-min-nights",
+        "chart-price-district",
+        "chart-room-type",
+        "chart-scores",
+        "chart-superhost",
+        "chart-top-suburbs"
+      ],
+      "changed_control_ids": [],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings",
+        "tab-overview",
+        "tab-trends"
+      ]
+    },
+    {
+      "index": 9,
+      "type": "control.set",
+      "target": "filter-district",
+      "intent": "Drill into the 3rd District private rooms to identify budget-friendly areas for potential investment",
+      "expected_change": "All overview charts filter to show only private rooms in the 3rd District. Total listings KPI drops significantly. Top suburbs shows the neighborhoods within this district that have private room supply. Price and scores update accordingly",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-district"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    },
+    {
+      "index": 10,
+      "type": "dom.click",
+      "target": "btn-reset",
+      "intent": "Clear all filters to restore the complete market view for final comparison",
+      "expected_change": "District and room type filters both reset to 'All'. All KPIs return to full-market values showing 11,000+ total listings with the overall average price, review scores, and property size metrics for the entire Athens Airbnb market",
+      "is_switch_tab": false,
+      "step_screenshot_ok": true,
+      "status": "ok",
+      "changed_chart_ids": [],
+      "changed_control_ids": [
+        "filter-district",
+        "filter-room-type"
+      ],
+      "changed_text_component_ids": [
+        "kpi-avg-bedrooms",
+        "kpi-avg-beds",
+        "kpi-avg-price",
+        "kpi-avg-review-score",
+        "kpi-review-rate",
+        "kpi-total-listings"
+      ]
+    }
+  ],
+  "executable_checks": {
+    "trajectory_valid": true,
+    "navigation_ok": true,
+    "main_response_ok": true,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "body_nonempty": true,
+    "no_page_errors": true,
+    "no_fatal_console_errors": true,
+    "critical_resources_ok": true,
+    "data_requests_ok": true,
+    "no_visible_runtime_errors": true,
+    "not_stuck_loading": true
+  },
+  "executable": true,
+  "usability_checks": {
+    "all_steps_executed": true,
+    "all_step_screenshots_captured": true,
+    "all_page_screenshots_captured": true,
+    "failed_step_indices": [],
+    "ineffective_step_indices": [],
+    "missing_step_screenshot_indices": [],
+    "missing_page_screenshot_step_indices": [],
+    "successful_steps": 10,
+    "total_steps": 10
+  },
+  "usable": true,
+  "diagnostics": {
+    "navigation_ok": true,
+    "main_response_status": 200,
+    "initial_screenshot_ok": true,
+    "initial_screenshot_nonblank": true,
+    "page_errors": [],
+    "console_errors": [],
+    "failed_requests": [],
+    "failed_data_requests": [],
+    "data_responses": [
+      {
+        "url": "http://127.0.0.1:54208/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      },
+      {
+        "url": "http://127.0.0.1:54208/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+        "status": 200,
+        "content_type": "application/vnd.ms-excel",
+        "ok": true
+      }
+    ],
+    "body_text_length": 608,
+    "visible_loading_messages": [],
+    "visible_error_messages": [],
+    "url_normalizations": [],
+    "fatal_console_errors": [],
+    "failed_critical_requests": [],
+    "data_request_count": 2,
+    "data_failures": []
+  }
+}

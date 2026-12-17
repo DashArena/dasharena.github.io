@@ -1,0 +1,62 @@
+{
+  "steps": [
+    {
+      "type": "dom.click",
+      "target": "tab-vehicles",
+      "is_switch_tab": true,
+      "intent": "Navigate from Drivers Overview to Vehicles Breakdown to inspect fleet inventory, vehicle specifications, and comparison analytics",
+      "expected_change": "Vehicles Breakdown view becomes visible showing fleet list on the left, vehicle detail panel in the center, and comparison charts on the right; KPI strip updates to vehicle-centric metrics (fleet size, avg load capacity, avg max speed, total distance)"
+    },
+    {
+      "type": "dom.click",
+      "target": "fleet-list",
+      "intent": "Select a vehicle from the fleet inventory list to load its specifications and route history into the detail panel",
+      "expected_change": "Vehicle detail panel updates to show the selected vehicle's name, type, license plate, max load capacity, max speed, insurance number, purchase and maintenance dates, summary stats, and a route history table with trip details"
+    },
+    {
+      "type": "control.set",
+      "target": "month-select",
+      "value": "2023-09",
+      "intent": "Filter the selected vehicle's route history to September 2023 to inspect trip activity during that specific month",
+      "expected_change": "Route history table in the vehicle detail panel filters to show only trips dated in September 2023; the trip count label updates to reflect the filtered subset"
+    },
+    {
+      "type": "control.set",
+      "target": "cmp-metric",
+      "value": "revenue",
+      "intent": "Change the vehicle comparison metric from total deliveries to trip pay earned to compare revenue generation across the fleet",
+      "expected_change": "Vehicle comparison bar chart re-renders with Y-axis labeled as Trip Pay Earned ($); bars are re-sorted by revenue and values/labels update to show dollar amounts"
+    },
+    {
+      "type": "dom.click",
+      "target": "cmp-type-truck",
+      "intent": "Filter the vehicle comparison chart to show only trucks, excluding vans, to compare truck utilization independently",
+      "expected_change": "Vehicle comparison chart filters to display only Truck-type vehicles; van bars are removed and remaining bars are colored cyan; Truck button becomes active in the button group"
+    },
+    {
+      "type": "dom.click",
+      "target": "cmp-type-van",
+      "intent": "Switch the comparison filter from trucks to vans only to evaluate van fleet performance separately",
+      "expected_change": "Vehicle comparison chart updates to show only Van-type vehicles; truck bars are removed and remaining bars are colored amber; Van button becomes active"
+    },
+    {
+      "type": "dom.click",
+      "target": "cmp-type-all",
+      "intent": "Reset the vehicle comparison filter to display all vehicles regardless of type for a complete fleet comparison",
+      "expected_change": "Vehicle comparison chart restores all vehicles with both trucks (cyan) and vans (amber) visible; All button becomes active; bars re-sorted by the currently selected metric"
+    },
+    {
+      "type": "dom.click",
+      "target": "tab-drivers",
+      "is_switch_tab": true,
+      "intent": "Return to Drivers Overview to examine individual driver profiles, goods handled, and trip pay distributions",
+      "expected_change": "Drivers Overview view becomes visible showing driver profile cards, goods-by-driver stacked bar chart, pay range scatter plot, and monthly trips chart; KPI strip reverts to driver-centric metrics"
+    },
+    {
+      "type": "dom.click",
+      "target": "drivers-list",
+      "intent": "Expand a driver card to reveal detailed contact information and recent trip history including goods type, vehicle used, route, and earnings per trip",
+      "expected_change": "A driver card expands with an amber border highlight, showing license number, phone, email, and a recent trips table with columns for date, goods type, vehicle, route, distance, pay, and rating"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "athens",
+    "case": "014_AthensAirbnbAnalyticDashboard",
+    "a": "claude-opus-4-6",
+    "b": "grok-4.3",
+    "pair_id": "18ed991a580d9e9a",
+    "a_pages": [
+      "initial.png"
+    ],
+    "b_pages": [
+      "initial.png"
+    ],
+    "reference_pages": [
+      "initial.png"
+    ],
+    "leaderboard_pair_id": "79ec2841bb8d66a7",
+    "leaderboard_order_reversed": true
+  },
+  {
+    "slug": "cargo",
+    "case": "048_CargoOrdersDeliveryDashboard",
+    "a": "deepseek-v4-pro",
+    "b": "glm-5.2",
+    "pair_id": "571f0619aa47ddb2",
+    "a_pages": [
+      "initial.png"
+    ],
+    "b_pages": [
+      "initial.png"
+    ],
+    "reference_pages": [
+      "initial.png"
+    ],
+    "leaderboard_pair_id": "5b48491a7d37a346",
+    "leaderboard_order_reversed": true
+  }
+]

@@ -1,0 +1,441 @@
+{
+  "tables": [
+    {
+      "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+      "endpoint": "/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+      "rows": 11056,
+      "bytes": 3117722,
+      "fields": [
+        {
+          "name": "id",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "last_scraped",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "host_id",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "host_since",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "host_location",
+          "dtype": "str",
+          "non_null": 8239,
+          "examples": []
+        },
+        {
+          "name": "host_response_rate",
+          "dtype": "str",
+          "non_null": 9407,
+          "examples": []
+        },
+        {
+          "name": "host_acceptance_rate",
+          "dtype": "str",
+          "non_null": 9981,
+          "examples": []
+        },
+        {
+          "name": "host_is_superhost",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "host_neighbourhood",
+          "dtype": "str",
+          "non_null": 6770,
+          "examples": []
+        },
+        {
+          "name": "host_listings_count",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "host_total_listings_count",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "neighbourhood_cleansed",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "latitude",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "longitude",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "property_type",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "room_type",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "accommodates",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "bathrooms",
+          "dtype": "float64",
+          "non_null": 11050,
+          "examples": []
+        },
+        {
+          "name": "bathrooms_text",
+          "dtype": "str",
+          "non_null": 11050,
+          "examples": []
+        },
+        {
+          "name": "bedrooms",
+          "dtype": "float64",
+          "non_null": 10200,
+          "examples": []
+        },
+        {
+          "name": "beds",
+          "dtype": "float64",
+          "non_null": 10947,
+          "examples": []
+        },
+        {
+          "name": "minimum_nights",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "has_availability",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "availability_30",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "availability_60",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "availability_90",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "availability_365",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "calendar_last_scraped",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "number_of_reviews",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "number_of_reviews_ltm",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "number_of_reviews_l30d",
+          "dtype": "int64",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "first_review",
+          "dtype": "str",
+          "non_null": 9285,
+          "examples": []
+        },
+        {
+          "name": "last_review",
+          "dtype": "str",
+          "non_null": 9285,
+          "examples": []
+        },
+        {
+          "name": "review_scores_rating",
+          "dtype": "float64",
+          "non_null": 9285,
+          "examples": []
+        },
+        {
+          "name": "review_scores_accuracy",
+          "dtype": "float64",
+          "non_null": 9266,
+          "examples": []
+        },
+        {
+          "name": "review_scores_cleanliness",
+          "dtype": "float64",
+          "non_null": 9266,
+          "examples": []
+        },
+        {
+          "name": "review_scores_checkin",
+          "dtype": "float64",
+          "non_null": 9266,
+          "examples": []
+        },
+        {
+          "name": "review_scores_communication",
+          "dtype": "float64",
+          "non_null": 9265,
+          "examples": []
+        },
+        {
+          "name": "review_scores_location",
+          "dtype": "float64",
+          "non_null": 9266,
+          "examples": []
+        },
+        {
+          "name": "review_scores_value",
+          "dtype": "float64",
+          "non_null": 9265,
+          "examples": []
+        },
+        {
+          "name": "license",
+          "dtype": "str",
+          "non_null": 10237,
+          "examples": []
+        },
+        {
+          "name": "instant_bookable",
+          "dtype": "str",
+          "non_null": 11056,
+          "examples": []
+        },
+        {
+          "name": "reviews_per_month",
+          "dtype": "float64",
+          "non_null": 9285,
+          "examples": []
+        }
+      ]
+    },
+    {
+      "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+      "endpoint": "/data/TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+      "rows": 11014,
+      "bytes": 2710134,
+      "fields": [
+        {
+          "name": "order_num",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "id",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "name",
+          "dtype": "str",
+          "non_null": 11012,
+          "examples": []
+        },
+        {
+          "name": "host_id",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "host_name",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "neighbourhood",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "latitude",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "longitude",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "postcode",
+          "dtype": "str",
+          "non_null": 10939,
+          "examples": []
+        },
+        {
+          "name": "postcode_num",
+          "dtype": "float64",
+          "non_null": 10948,
+          "examples": []
+        },
+        {
+          "name": "district",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "suburb",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "City",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "Country",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "room_type",
+          "dtype": "str",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "price",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "min_nights",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "num_of_reviews",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "last_review",
+          "dtype": "str",
+          "non_null": 9246,
+          "examples": []
+        },
+        {
+          "name": "reviews_per_month",
+          "dtype": "float64",
+          "non_null": 9246,
+          "examples": []
+        },
+        {
+          "name": "calculated_host_listings_count",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "availability_365",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "number_of_reviews_ltm",
+          "dtype": "int64",
+          "non_null": 11014,
+          "examples": []
+        },
+        {
+          "name": "license",
+          "dtype": "str",
+          "non_null": 10197,
+          "examples": []
+        }
+      ]
+    }
+  ],
+  "sampling": {
+    "max_total_bytes": 10485760,
+    "original_total_bytes": 5827856,
+    "prepared_total_bytes": 5827856,
+    "tables": [
+      {
+        "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings!extra_9760FC96A7F6434BB6929850BB616090.csv",
+        "original_bytes": 3117722,
+        "prepared_bytes": 3117722,
+        "sampled": false
+      },
+      {
+        "file": "TEMP_1nlej130djmh7r1bcpu590rseldl__Extract__listings_0847A80FA1AA4CF3A60BE8DB6987A02E.csv",
+        "original_bytes": 2710134,
+        "prepared_bytes": 2710134,
+        "sampled": false
+      }
+    ]
+  }
+}
